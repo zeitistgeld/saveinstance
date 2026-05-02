@@ -1,10 +1,35 @@
-local Params = {
-	RepoURL = "https://raw.githubusercontent.com/luau/UniversalSynSaveInstance/main/",
-	SSI = "saveinstance",
+local Options = {
+    mode = "full", 
+    noscripts = false, 
+    decompilescripts = true, 
+    timeout = 300, 
+    isomap = false,
+    copyguis = true, 
+    instancetotal = 0, 
+    saveallobjects = true, 
+    ignoreunloadedinstances = false 
 }
 
-local synsaveinstance = loadstring(game:HttpGet(Params.RepoURL .. Params.SSI .. ".luau", true), Params.SSI)()
+print("--- Starting Saveinstance ---")
+print("join our Discord: discord.gg/36EAyW5Z4F ")
 
-local CustomOptions = { SafeMode = false, timeout = 15, SaveBytecode = true }
+-- Check for the most powerful API available
+if saveinstance then
+    -- Uses the native function of the executor with extended flags
+    saveinstance(Options)
+    print("Vorgang mit nativer 'saveinstance' Funktion gestartet.")
+else
+    -- Loads the most stable universal sourcing code from GitHub
+    local success, err = pcall(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/luau/SynSaveInstance/main/saveinstance.lua"))()(Options)
+    end)
+    
+    if success then
+        print("Operation started with Universal module.")
+    else
+        warn("Error loading module: " .. tostring(err))
+    end
+end
 
-synsaveinstance(CustomOptions)
+-- Note: The file is saved in your executor's 'workspace' folder.
+-- File name is usually: [PLACE_ID].rbxl or [GAME_NAME].rbxl
